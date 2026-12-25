@@ -3,14 +3,105 @@
 *{box-sizing:border-box}html{background:#0c0c0c;color:#f7f4ed;scroll-behavior:smooth;font:16px Arial,sans-serif;--o:#ff6836;--line:1px solid #30302f}body{margin:auto;width:86%;max-width:1360px}a{color:inherit;text-decoration:none}a:hover,em,small{color:var(--o)}header,nav,.actions,.stats,footer{display:flex;align-items:center;gap:2rem}header,footer{justify-content:space-between;padding:26px 0}header{border-bottom:var(--line)}nav,footer,.btn{font-size:.92rem}nav{color:#ccc}.logo{font-size:1.7rem;font-weight:900;letter-spacing:-2px}.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 23px;border-radius:30px;border:1px solid #535353;font-weight:600}.btn:hover{border-color:var(--o)}.primary{background:var(--o);color:#110b08;border-color:var(--o)}.primary:hover{background:#ff9169;color:black}em{font-style:normal}.hero{position:relative;display:flex;align-items:center;min-height:max(620px,calc(100svh - 226px));padding:65px 0}.intro{position:relative;pointer-events:none}.intro a{pointer-events:auto}small{font:14px monospace;text-transform:uppercase;letter-spacing:2px}h1,h2,h3,p{margin:0}h1{font-size:clamp(6rem,10.6vw,11rem);letter-spacing:-.083em;line-height:.85;margin:30px 0 26px -.052em;font-weight:600}p{color:#b6b4b1;line-height:1.65;max-width:54ch}.intro p{font-size:1.13rem;max-width:385px}.actions{margin-top:30px;gap:14px}canvas{position:absolute;width:60%;right:-6%;height:100%;touch-action:pan-y;cursor:grab;background:radial-gradient(ellipse closest-side,#451b0d66,transparent)}canvas:active{cursor:grabbing}.stats{justify-content:space-between;border-block:var(--line);padding:29px 0}.stats div{display:grid;gap:6px;color:#aaa;font-size:.9rem}.stats b{color:#f7f4ed;font-size:1.85rem;letter-spacing:-1px}section{padding:95px 0;border-bottom:var(--line)}h2{font-size:clamp(2.7rem,5vw,5rem);letter-spacing:-.065em;margin-bottom:42px}article{display:grid;grid-template-columns:1fr 1.4fr auto;gap:28px;padding:34px 0;border-top:var(--line);align-items:baseline}h3{font-size:1.65rem;letter-spacing:-.045em}article small{display:block;margin-top:14px;letter-spacing:0;text-transform:none}article a,footer a{border-bottom:1px solid var(--o);padding-bottom:4px}.links{display:flex;gap:24px;flex-wrap:wrap}#contact h2{margin-bottom:26px}footer{color:#aaa}a:focus-visible{outline:2px solid orange}
 @media(max-width:800px){nav{display:none}.hero{flex-direction:column;align-items:start;padding:48px 0 0}canvas{position:relative;order:2;width:112%;right:6%;height:88vw;max-height:430px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px 10px}.stats b{font-size:1.45rem}h1{font-size:22vw}.btn{padding:13px 18px}.intro p{font-size:1rem}article{grid-template-columns:1fr;gap:16px;justify-items:start}section{padding:60px 0}header{padding:18px 0}.actions{gap:9px}footer{font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><link rel=stylesheet href="design.css?v=6">
+</style><link rel=stylesheet href="design.css?v=7">
 <header id="top"><a class=logo href="#top">AK</a><nav><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#coding">Coding</a><a href="#systems">Systems</a><a href="#honors">Honors</a><a href="#about">About</a></nav><a class=btn href="#contact">Get in touch</a></header>
 <main><div class=hero><div aria-hidden=true class=terrain></div><canvas aria-label="Interactive 3D trefoil knot made of glowing indigo and cyan particles"></canvas><div class=intro><div class=byline><img src="aman.webp" alt=""><small>Software Developer</small></div><h1 aria-label="Aman Kumar"><span>Aman</span><br><span>Kumar</span></h1><p>I’m a fourth-year student at IIT (BHU), Varanasi. I build backend systems and real-time tools, from collaborative editors to voice assistants.</p><div class=actions><a class="btn primary" href="#work">View projects</a><a class=btn download href="Aman-Kumar.pdf">Résumé <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div><div class=social><a href="https://github.com/Aman07coder">GitHub</a><a href="https://www.linkedin.com/in/aman-kumar-022853285">LinkedIn</a><a href="#desk">Terminal</a></div></div></div>
 <div class=stats><div><b>1,000<em>+</em></b>Problems solved</div><div><b>60<em>+</em></b>Global contests</div><div><b>Specialist</b>Codeforces</div><div><b>2027</b>IIT (BHU) graduation</div></div>
-<section id=work><h2>Selected projects</h2>
-<article><div class=show><div class=window><b>Room 07 · Local simulation</b><label for=code>Your editor · main.cpp</label><input id=code maxlength=80 value='cout &lt;&lt; "Hello";' spellcheck=false oninput="document.getElementById('peer').textContent=this.value"><label for=peer>Teammate’s editor</label><output id=peer>cout &lt;&lt; "Hello";</output></div></div><div class=copy><small>2024 · Real-time collaboration</small><h3>CodeXShare</h3><p>Developers can edit code together in separate rooms. When someone joins mid-session, the editor syncs the current document before streaming new edits.<small>React · CodeMirror · Socket.IO · Node.js</small></p><details><summary>Engineering details</summary><ul><li>A unique room ID keeps each group’s edits separate.</li><li>Five Socket.IO events handle joining, presence, code changes, initial sync and disconnects.</li><li>The editor sends the full document on each edit. Simultaneous edits remain a limitation.</li></ul></details><a href="https://github.com/Aman07coder/codeXShare">View on GitHub</a></div></article>
-<article><div class=show><div class=window><b>Link analytics · Sample data</b><label>short.link / portfolio</label><output id=clicks>42 clicks</output><button onclick="clicks.textContent=(parseInt(clicks.textContent)+1)+' clicks'">Simulate click</button><button onclick="clicks.textContent='42 clicks'">Reset</button></div></div><div class=copy><small>2026 · Link management</small><h3>URL Shortener</h3><p>Create custom short links, set expiration dates and track referrals. Each redirect updates the click count atomically while the service retains the latest 1,000 events per link.<small>React · Express · MongoDB · Vitest</small></p><details><summary>Engineering details</summary><ul><li>Nano ID generates short codes. The API rejects duplicate and reserved aliases.</li><li>The dashboard loads up to 100 links per page and tracks referrers and user agents.</li><li>Helmet, a CORS allowlist and rate limits protect the API. Seven error codes help the UI explain failures.</li></ul></details><a href="https://github.com/Aman07coder/url-shortener">View on GitHub</a></div></article>
-<article><div class=show><div class=window><b>Monthly budget · Sample data</b><label for=spent>Spending out of ₹10,000</label><input type=range id=spent min=0 max=10000 value=3500 step=100 oninput="balance.textContent='₹'+this.value+' spent · ₹'+(10000-this.value)+' left'"><output id=balance>₹3500 spent · ₹6500 left</output></div></div><div class=copy><small>2025 · Personal finance</small><h3>FinanceApp</h3><p>Track expenses against category budgets. A single database query powers the spending summaries and a chart comparing planned and actual costs.<small>Next.js · PostgreSQL · Drizzle ORM · Clerk</small></p><details><summary>Engineering details</summary><ul><li>Clerk handles sign-in and protects dashboard routes.</li><li>Two PostgreSQL tables store budgets and expenses. A grouped join calculates totals for three summary cards and a Recharts bar chart.</li><li>React state updates the dashboard after users create, edit or delete budgets and add or remove expenses.</li></ul></details><a href="https://github.com/Aman07coder/FinanceApp">View on GitHub</a></div></article></section>
+<section id="work">
+  <div class="work-heading"><h2>Selected projects</h2><p>Explore the engineering behind three full-stack projects. Try each interactive preview, or open the deployed application.</p></div>
+  <article class="project" id="project-code">
+    <div class="show project-show">
+      <div class="project-window" data-project="code">
+        <div class="project-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>CodeXShare</span><span class="demo-tag">Local simulation</span></div>
+        <div class="project-body">
+          <div class="project-toolbar"><div><span class="ui-label">Room ID</span><strong class="room-id" id="demo-room">—</strong></div><div class="ui-buttons"><button type="button" id="copy-room" class="ui-button">Copy ID</button><button type="button" id="new-room" class="ui-button accent">New room</button></div></div>
+          <div class="presence"><span><i class="status-light"></i>Alice <em>You</em></span><span id="peer-presence"><i class="status-light"></i>Bob</span><button type="button" id="peer-toggle" class="ui-text">Disconnect Bob</button></div>
+          <div class="editor-grid">
+            <div class="editor-pane"><label for="demo-editor-one"><span>01</span> Alice <span class="file-label">main.cpp</span></label><textarea id="demo-editor-one" spellcheck="false" aria-label="Alice's code editor" maxlength="6000"></textarea></div>
+            <div class="editor-pane"><label for="demo-editor-two"><span>02</span> Bob <span class="file-label">main.cpp</span></label><textarea id="demo-editor-two" spellcheck="false" aria-label="Bob's code editor" maxlength="6000"></textarea></div>
+          </div>
+          <div class="event-console" id="code-event" role="status" aria-live="polite"><span>Socket event</span><strong>join → joined → sync-code</strong></div>
+          <p class="demo-note">Edit either editor, disconnect Bob, then reconnect to see late-joiner sync. No external room is created.</p>
+        </div>
+      </div>
+    </div>
+    <div class="copy project-copy">
+      <small class="project-category">Real-time collaboration</small>
+      <h3>CodeXShare</h3>
+      <p>A collaborative coding room that synchronizes editors, tracks connected users and brings late joiners up to date using Socket.IO events.</p>
+      <div class="tech-tags"><span>React</span><span>CodeMirror</span><span>Socket.IO</span><span>Express</span></div>
+      <div class="architecture" aria-label="CodeXShare architecture">
+        <span>Client A</span><i aria-hidden="true">⇄</i><span>Socket.IO<br>Room</span><i aria-hidden="true">⇄</i><span>Client B</span>
+      </div>
+      <details><summary>Engineering details</summary><ul><li>UUID room IDs isolate collaboration sessions; join and leave events update live presence.</li><li>Existing clients send the current document to new participants; subsequent edits are broadcast to other sockets.</li><li>The entire document is shared on edits. CRDTs and conflict resolution remain future improvements.</li></ul></details>
+      <div class="project-links"><a class="project-live" href="https://code-x-share.vercel.app" target="_blank" rel="noopener noreferrer">Open live app <span aria-hidden="true">→</span></a><a class="project-source" href="https://github.com/Aman07coder/codeXShare" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">→</span></a></div>
+    </div>
+  </article>
+  <article class="project" id="project-finance">
+    <div class="show project-show">
+      <div class="project-window" data-project="finance">
+        <div class="project-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>FinanceApp / Dashboard</span><span class="demo-tag">Sample data</span></div>
+        <div class="project-body">
+          <div class="finance-metrics">
+            <div><span>Total budget</span><strong id="fin-budget">₹10,000</strong></div>
+            <div><span>Spent</span><strong id="fin-spent">₹3,500</strong></div>
+            <div><span>Remaining</span><strong id="fin-left">₹6,500</strong></div>
+          </div>
+          <div class="finance-chart-label"><span>Budget vs spent</span><span><i></i> Spent</span></div>
+          <div class="finance-chart" id="fin-chart" aria-label="Spending by budget"></div>
+          <form id="expense-demo-form" class="demo-form finance-form">
+            <label>Budget<select id="fin-category" required></select></label>
+            <label>Expense<input id="fin-name" maxlength="60" placeholder="Coffee" required></label>
+            <label>Amount (₹)<input id="fin-amount" type="number" min="0.01" max="1000000" step="0.01" value="250" required></label>
+            <button type="submit" class="ui-button accent">Add expense</button>
+          </form>
+          <details class="demo-details"><summary>Create a budget</summary><form id="budget-demo-form" class="demo-form budget-form"><label>Name<input id="budget-name" maxlength="30" placeholder="Shopping" required></label><label>Limit (₹)<input id="budget-limit" type="number" min="0.01" max="1000000" step="0.01" placeholder="2000" required></label><button class="ui-button" type="submit">Create</button></form></details>
+          <div class="list-title"><span>Recent expenses</span><button type="button" class="ui-text" id="fin-reset">Reset data</button></div>
+          <ul class="expense-list" id="fin-list"></ul>
+          <p class="demo-note" id="fin-message" role="status">Sample data only. Add or remove expenses to update the chart instantly.</p>
+        </div>
+      </div>
+    </div>
+    <div class="copy project-copy">
+      <small class="project-category">Authenticated expense tracking</small>
+      <h3>FinanceApp</h3>
+      <p>Create budgets and expenses, compare spending against planned limits, and manage transactions with a private authenticated dashboard.</p>
+      <div class="tech-tags"><span>Next.js</span><span>Clerk</span><span>Neon PostgreSQL</span><span>Drizzle ORM</span><span>Recharts</span></div>
+      <div class="architecture" aria-label="FinanceApp architecture"><span>React UI</span><i aria-hidden="true">→</i><span>Server<br>actions</span><i aria-hidden="true">→</i><span>Postgres</span></div>
+      <details><summary>Engineering details</summary><ul><li>Clerk verifies user identity; server actions derive ownership from the authenticated account and scope database queries accordingly.</li><li>Drizzle performs a grouped budget/expense join to calculate totals and item counts for the dashboard.</li><li>Database credentials stay server-side. Expense deletion and budget mutations update the dashboard; cascading budget deletion uses a Neon HTTP batch.</li></ul></details>
+      <div class="project-links"><a class="project-live" href="https://finance-app-tau-self.vercel.app" target="_blank" rel="noopener noreferrer">Open live app <span aria-hidden="true">→</span></a><a class="project-source" href="https://github.com/Aman07coder/FinanceApp" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">→</span></a></div>
+    </div>
+  </article>
+  <article class="project" id="project-url">
+    <div class="show project-show">
+      <div class="project-window" data-project="url">
+        <div class="project-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>URL Shortener</span><span class="demo-tag">Local simulation</span></div>
+        <div class="project-body">
+          <form id="url-demo-form" class="demo-form url-form">
+            <label>Destination URL<input id="url-long" type="url" value="https://github.com/Aman07coder" maxlength="2048" required></label>
+            <div class="url-fields"><label>Custom alias (optional)<input id="url-alias" placeholder="my-portfolio" maxlength="32" pattern="[A-Za-z0-9_\-]{3,32}"></label><label>Expires in<select id="url-expiry"><option value="0">Never</option><option value="7">7 days</option><option value="30">30 days</option></select></label></div>
+            <button class="ui-button accent" type="submit">Generate short link <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="short-result"><div><span class="ui-label">Local short link</span><strong id="url-result">demo.local/portfolio</strong><span id="url-destination">github.com/Aman07coder</span></div><button type="button" class="ui-button" id="url-copy">Copy</button></div>
+          <div class="url-stats"><div><span class="ui-label">Total clicks</span><strong id="url-clicks">0</strong></div><div><span class="ui-label">Status</span><strong id="url-status">Active</strong></div><button type="button" class="ui-button" id="url-click">Simulate redirect</button></div>
+          <div class="click-chart" id="url-chart" aria-label="Simulated click history"></div>
+          <div class="list-title"><span>Recent click events</span><button type="button" class="ui-text" id="url-reset">Reset demo</button></div>
+          <ul class="click-list" id="url-events"></ul>
+          <p class="demo-note" id="url-message" role="status">Demo links are not public redirects. Click simulation records a local event.</p>
+        </div>
+      </div>
+    </div>
+    <div class="copy project-copy">
+      <small class="project-category">Link management &amp; analytics</small>
+      <h3>URL Shortener</h3>
+      <p>A full-stack short-link service with custom aliases, expiration dates, click analytics, and collision-resistant IDs.</p>
+      <div class="tech-tags"><span>React</span><span>Express</span><span>MongoDB</span><span>Nano ID</span><span>Vitest</span></div>
+      <div class="architecture" aria-label="URL Shortener architecture"><span>React UI</span><i aria-hidden="true">→</i><span>Express<br>API</span><i aria-hidden="true">→</i><span>MongoDB</span></div>
+      <details><summary>Engineering details</summary><ul><li>The API validates http/https URLs, rejects duplicate or reserved aliases, and retries generated code collisions.</li><li>Redirects update click count atomically and retain up to 1,000 recent events per link.</li><li>Helmet, CORS allowlisting and rate limiting protect the REST API; Vitest and Supertest cover API behavior.</li></ul></details>
+      <div class="project-links"><a class="project-source" href="https://github.com/Aman07coder/url-shortener" target="_blank" rel="noopener noreferrer">GitHub &amp; setup <span aria-hidden="true">→</span></a></div>
+    </div>
+  </article>
+</section>
 <section id=experience><h2>Experience</h2><article><h3>Sense Square<small>20 June – 20 July 2026</small></h3><div><h3>Backend Developer Intern</h3><br><p>I worked on Sense², a voice and vision assistant for blind and low-vision users. I helped set up WebRTC sessions through a Next.js API route so credentials stayed on the server.</p><br><p>I also worked on WebSocket controls for narrate, find and ambient modes, using five activity flags to keep spoken responses from overlapping.</p><details><summary>Inside a voice session</summary><p>The browser sent a WebRTC SDP offer to a Next.js route. The server exchanged it for an answer through the OpenAI Realtime API, keeping API keys and prompts off the client. A separate WebSocket let the backend control the session.</p><br><p>In our TypeScript pnpm monorepo, I used shared Zod schemas to validate messages and sanitized errors before returning them to the client.</p></details></div></article></section>
 <section id=desk><h2>Developer terminal</h2>
 <div class=computer><div class=screen><div class=cap>aman@portfolio ~ bash</div>
@@ -46,4 +137,4 @@ Type help or choose a command below.</div>
 <small>CS fundamentals</small><p>Data structures and algorithms (DSA), OOP, database management, operating systems and computer networks</p></div></article>
 <article><h3>Technical interests</h3><p>I enjoy algorithmic problem solving, backend development and system design. I’m also curious about generative AI (GenAI) and agentic AI, especially how agents use tools to complete multi-step tasks.</p></article>
 <article><h3>Outside of code</h3><p>I play chess, solve puzzles and enjoy a round of Zip. I also make time for the gym, running, cricket and football.</p></article></section>
-<section id=contact><h2>Let’s talk</h2><p>I’m looking for a software engineering role where I can ship features people use, learn from senior engineers and grow as a backend developer.</p><div class=links><a class="btn primary" href="mailto:aman9555859498@gmail.com">Email me</a><a class=btn href="https://www.linkedin.com/in/aman-kumar-022853285">LinkedIn</a><a class=btn href="https://github.com/Aman07coder">GitHub</a></div></section></main><footer>Aman Kumar<a href="#top">Back to top</a></footer><script src="knot.js"></script><script src="motion.js"></script><script src="studio.js"></script><script src="lab.js"></script></html>
+<section id=contact><h2>Let’s talk</h2><p>I’m looking for a software engineering role where I can ship features people use, learn from senior engineers and grow as a backend developer.</p><div class=links><a class="btn primary" href="mailto:aman9555859498@gmail.com">Email me</a><a class=btn href="https://www.linkedin.com/in/aman-kumar-022853285">LinkedIn</a><a class=btn href="https://github.com/Aman07coder">GitHub</a></div></section></main><footer>Aman Kumar<a href="#top">Back to top</a></footer><script src="knot.js"></script><script src="motion.js"></script><script src="studio.js"></script><script src="lab.js"></script><script src="projects.js?v=1"></script></html>

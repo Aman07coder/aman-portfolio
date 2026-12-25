@@ -1,6 +1,6 @@
 # Aman Kumar | Developer Portfolio
 
-Personal portfolio featuring an interactive 3D particle sculpture, developer terminal, algorithm visualizer and load balancing simulator.
+Personal portfolio featuring an interactive 3D particle sculpture, developer terminal, algorithm visualizer, load balancing simulator and three interactive project playgrounds.
 
 ## Run locally
 
@@ -17,6 +17,7 @@ Serve the repository root as a static site. No build command, package installati
 - knot.js and motion.js — particle rendering and scroll effects
 - lab.js — binary search and sorting demos
 - studio.js — terminal, traffic simulation and coding dashboard
+- projects.js — CodeXShare room sync, FinanceApp budgeting and URL Shortener interactive previews
 - aman.webp and Aman-Kumar.pdf — portrait and downloadable résumé
 
-Ratings are manually maintained. Project previews and traffic figures are local simulations.
+Ratings are manually maintained. Project demos use local in-memory sample data, not production API credentials or live user data. CodeXShare and FinanceApp link to their separate deployed applications; URL Shortener links to its repository and setup instructions until a deployed URL is available. Traffic figures are local simulations.
