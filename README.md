@@ -1,6 +1,19 @@
 # Aman Kumar | Developer Portfolio
 
+**Software engineering portfolio** · Interactive systems demos · Creative frontend engineering
+
+[GitHub profile](https://github.com/Aman07coder) · [CodeXShare](https://github.com/Aman07coder/codeXShare) · [FinanceApp](https://github.com/Aman07coder/FinanceApp) · [URL Shortener](https://github.com/Aman07coder/url-shortener)
+
+---
+
 Personal portfolio featuring an interactive 3D particle sculpture, developer terminal, algorithm visualizer, load balancing simulator and three interactive project playgrounds.
+
+## Highlights
+
+- Interactive 3D particle sculpture and motion effects.
+- Developer terminal, algorithm visualizer and load-balancing simulator.
+- Three project playgrounds covering real-time collaboration, budgeting and URL shortening.
+- Static architecture with no build-time dependencies.
 
 ## Run locally
 
