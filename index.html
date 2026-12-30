@@ -4,7 +4,7 @@
 @media(max-width:800px){nav{display:none}.hero{flex-direction:column;align-items:start;padding:48px 0 0}canvas{position:relative;order:2;width:112%;right:6%;height:88vw;max-height:430px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px 10px}.stats b{font-size:1.45rem}h1{font-size:22vw}.btn{padding:13px 18px}.intro p{font-size:1rem}article{grid-template-columns:1fr;gap:16px;justify-items:start}section{padding:60px 0}header{padding:18px 0}.actions{gap:9px}footer{font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><link rel=stylesheet href="design.css?v=7">
-<link rel=stylesheet href="orbit.css">
+<link rel=stylesheet href="orbit.css?v=2">
 <header id="top"><a class=logo href="#top" aria-label="Aman Kumar home">AK<span>.</span></a>
 <nav><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#systems">Lab</a><a href="#coding">Coding</a><a href="#about">About</a></nav>
 <div class=tools><button id=jump aria-label="Quick navigation">⌘ K</button><button id=ask><span>✦</span> Ask Aman</button></div></header>
@@ -149,7 +149,11 @@ Type help or choose a command below.</div>
 <section id=contact><h2>Let’s talk</h2><p>I’m looking for a software engineering role where I can ship features people use, learn from senior engineers and grow as a backend developer.</p><div class=links><a class="btn primary" href="mailto:aman9555859498@gmail.com">Email me</a><a class=btn href="https://www.linkedin.com/in/aman-kumar-quixotic07">LinkedIn</a><a class=btn href="https://github.com/Aman07coder">GitHub</a></div></section></main><footer>Aman Kumar<a href="#top">Back to top</a></footer><script src="orbit.js"></script><script src="motion.js"></script><script src="studio.js"></script><script src="lab.js"></script><script src="projects.js?v=1"></script><dialog id=guide aria-labelledby=heading>
 <div class=bar><h3 id=heading>Ask Aman</h3><button aria-label="Close" id=dismiss>×</button></div>
 <div id=mode><button>Ask</button><button>Match a job</button><button>Jump to</button></div>
+<div id=voice>
+<button id=mic>Speak</button><select id=lang aria-label="Voice language"><option value=en-IN>English</option><option value=hi-IN>हिन्दी</option></select>
+<button id=read disabled>Read aloud</button><button id=clearChat>Clear</button>
+<div role=status id=voiceStatus></div></div>
 <form id=query><textarea rows=2 maxlength=8000 aria-label="Portfolio question"></textarea><button>Go →</button></form>
 <div id=result aria-live=polite></div><div id=options></div><div id=note></div></dialog>
-<script src="guide.js"></script></html>
+<script src="guide.js?v=2"></script></html>
 

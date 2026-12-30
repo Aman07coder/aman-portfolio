@@ -49,3 +49,11 @@ h1{font-size:clamp(72px,19vw,108px)}.orbitTools{bottom:4%}
 }
 @media(max-width:380px){.actions .btn{padding:12px 9px;font-size:13px}#guide{padding:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+#guide [hidden]{display:none}
+#guide #voice button,#lang{padding:8px 10px;font:13px Arial;margin-bottom:8px}
+#lang{background:#181329;color:white;border:1px solid #514574;border-radius:9px}
+#guide button:disabled{opacity:.48;cursor:default}
+#voiceStatus{font-size:13px;color:#c1b1fe;margin-bottom:6px}
+#result.chat{max-height:min(35svh,320px);overflow-y:auto;font-size:15px;padding-right:6px}
+.chat b{display:block;width:fit-content;max-width:90%;margin:12px 0 10px auto;background:#352755;border-radius:14px 14px 2px 14px;padding:7px 13px;font-weight:500;color:white}
+#guide #note{margin-top:14px}

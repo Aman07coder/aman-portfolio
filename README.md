@@ -11,7 +11,7 @@ Personal portfolio featuring an interactive ringed planet, developer terminal, a
 ## Highlights
 
 - Draggable procedural planet with three palettes and reduced-motion support.
-- Ask Aman uses local TF-IDF similarity over curated answers. Job matching highlights known skills by keyword, without uploading descriptions.
+- Ask Aman uses a server-side Vercel AI Gateway function with a local TF-IDF fallback. Job matching highlights known skills by keyword, without uploading descriptions.
 - Ctrl or Command + K opens section search.
 - Developer terminal, algorithm visualizer and load-balancing simulator.
 - Three project playgrounds covering real-time collaboration, budgeting and URL shortening.
@@ -38,3 +38,9 @@ Serve the repository root as a static site. No build command, package installati
 
 Ratings are manually maintained. Project demos use local in-memory sample data, not production API credentials or live user data. CodeXShare and FinanceApp link to their separate deployed applications; URL Shortener links to its repository and setup instructions until a deployed URL is available. Traffic figures are local simulations.
 
+
+## Chat and voice
+
+Deploy the repository root to Vercel with OIDC enabled or set AI_GATEWAY_API_KEY in server environment variables. Chat uses openai/gpt-4o-mini and may consume Gateway credits. The function limits input and output and throttles per warm instance. Configure account spending controls and edge rate limits for public traffic. A static server alone uses local search.
+
+Only Ask sends a question and up to two recent exchanges. The app keeps chat in page memory and clears it on closing or changing tabs in the dialog. Browser speech recognition can send audio to browser services. Voice input submits on recognition and requests speech synthesis for replies. Browser support, permission and installed voices vary.

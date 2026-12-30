@@ -42,7 +42,112 @@
    a.textContent=label+' →';a.onclick=()=>dialog.close()
    result.append(description,a)
  }
+ const mic=$('#mic'),read=$('#read'),lang=$('#lang'),status=$('#voiceStatus')
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
+ const synth=window.speechSynthesis
+ let listener,request,spoken,turns=[],lastAnswer=''
+ function stopVoice(){
+   const active=listener
+   listener=null
+   active?.abort()
+   mic.textContent='Speak'
+   if(spoken)synth.cancel()
+   spoken=null
+   read.textContent='Read aloud'
+   status.textContent=''
+ }
+ function cancel(){
+   stopVoice()
+   if(request){
+     request.abort();request=null
+     result.lastElementChild?.remove()
+   }
+   $('#query button').textContent='Go →'
+ }
+ function say(){
+   if(!synth||!lastAnswer)return
+   stopVoice()
+   const u=new SpeechSynthesisUtterance(lastAnswer)
+   u.lang=lang.value
+   u.onend=u.onerror=()=>{if(spoken===u){spoken=null;read.textContent='Read aloud'}}
+   spoken=u;read.textContent='Stop audio'
+   synth.speak(u)
+ }
+ read.onclick=()=>spoken?stopVoice():say()
+ mic.disabled=!Recognition
+ mic.onclick=()=>{
+   if(listener){listener.stop();return}
+   if(request)return
+   stopVoice()
+   const r=new Recognition()
+   listener=r;r.lang=lang.value
+   mic.textContent='Stop mic'
+   status.textContent='Listening…'
+   r.onresult=e=>{
+     if(listener!==r)return
+     const text=e.results[0][0].transcript.trim()
+     stopVoice()
+     input.value=text.slice(0,900)
+     if(input.value)ask(true)
+   }
+   r.onerror=e=>{
+     if(listener!==r)return
+     stopVoice()
+     status.textContent=e.error==='not-allowed'?'Microphone permission denied. Type instead.':'Couldn’t hear you. Try again or type.'
+   }
+   r.onend=()=>{if(listener===r)stopVoice()}
+   try{r.start()}catch{stopVoice();status.textContent='Voice unavailable. Type instead.'}
+ }
+ function clearChat(){
+   cancel();turns=[];lastAnswer='';input.value=''
+   result.replaceChildren();read.disabled=true
+   options.hidden=false
+ }
+ $('#clearChat').onclick=clearChat
+ dialog.addEventListener('close',()=>{if(!mode)clearChat()})
+ async function ask(voice=false){
+   const q=input.value.trim()
+   if(!q||request)return
+   stopVoice()
+   const controller=new AbortController()
+   request=controller
+   const timeout=setTimeout(()=>controller.abort(),20000)
+   input.value=''
+   options.hidden=true
+   const row=document.createElement('div'),user=document.createElement('b'),answer=document.createElement('div')
+   user.textContent=q;answer.textContent='Thinking…'
+   row.append(user,answer);result.append(row)
+   result.scrollTop=result.scrollHeight
+   $('#query button').textContent='Stop'
+   let best=rank(q)[0]
+   try{
+     const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({turns:[...turns.slice(-4),q]}),signal:controller.signal})
+     if(!response.ok)throw Error()
+     const data=await response.json()
+     if(request!==controller)return
+     if(typeof data.answer!=='string'||!data.answer.trim())throw Error()
+     lastAnswer=data.answer
+     turns=[...turns.slice(-2),q,lastAnswer]
+     answer.textContent=lastAnswer
+   }catch{
+     if(request!==controller)return
+     lastAnswer=best?topics[best.i][3]:'Try asking about Sense Square, CodeXShare or coding ratings.'
+     answer.textContent='AI unavailable · Local search\n'+lastAnswer
+   }finally{clearTimeout(timeout)}
+   if(best){
+     const [id,title]=topics[best.i],a=document.createElement('a')
+     a.href=id.endsWith('.pdf')?id:'#'+id;a.textContent=title+' →'
+     a.onclick=()=>dialog.close();row.append(a)
+   }
+   if(result.children.length>8)result.firstElementChild.remove()
+   result.scrollTop=result.scrollHeight
+   request=null;read.disabled=!synth
+   $('#query button').textContent='Go →'
+   if(voice)say()
+ }
  function run(){
+   if(!mode){if(request)cancel();else ask();return}
    result.replaceChildren()
    const q=input.value.trim()
    if(!q&&mode!==2){input.focus();return}
@@ -55,19 +160,19 @@
      const ids=q?rank(q).map(t=>t.i):topics.map((_,i)=>i)
      ids.forEach(i=>link(i,''))
      if(!ids.length)result.textContent='No section matches. Clear the search to see all sections.'
-   }else{
-     const best=rank(q)[0]
-     if(best)link(best.i,topics[best.i][3])
-     else result.textContent='I couldn’t match that to Aman’s portfolio. Try a project name or one of these questions.'
    }
  }
  function select(i){
+   clearChat()
+   $('#voice').hidden=i!==0
+   result.classList.toggle('chat',i===0)
+   input.maxLength=i===0?900:8000
    mode=i
    tabs.forEach((t,j)=>{t.classList.toggle('active',i===j);t.setAttribute('aria-pressed',i===j)})
    input.value='';input.rows=i===1?5:2
    input.placeholder=['Ask about projects, skills or experience…','Paste a job description…','Find a section…'][i]
    input.setAttribute('aria-label',input.placeholder)
-   $('#note').textContent=['Local AI search picks the closest prewritten answer.','Keyword matches from selected skills and projects. Text stays in this tab.','Ctrl / ⌘ K opens navigation. Esc closes it.'][i]
+   $('#note').textContent=['Chat sends your question and recent turns to Vercel AI Gateway / OpenAI. AI can make mistakes. '+(Recognition?'Speak sends your question automatically. Your browser may process audio online.':'Voice input unsupported in this browser.'),'Keyword matches from selected skills and projects. Text stays in this tab.','Ctrl / ⌘ K opens navigation. Esc closes it.'][i]
    result.replaceChildren();options.replaceChildren()
    if(!i)for(const q of ['What did Aman do at Sense Square?','How does CodeXShare work?','Competitive ratings','Contact Aman']){
      const b=document.createElement('button');b.textContent=q;b.onclick=()=>{input.value=q;run()};options.append(b)
