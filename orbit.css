@@ -1,0 +1,51 @@
+html{background:#06060e;--o:#c0a2ff;--line:1px solid #ffffff21;overflow-x:clip}
+body{background:none;width:86%;max-width:1380px}
+header{position:relative;z-index:2;padding:22px 0;gap:12px}
+.logo{font:bold 30px Arial;letter-spacing:-2px}
+.logo span,#ask span{color:var(--o)}
+nav{gap:2.2vw;color:#cbc9da}
+.tools,.orbitTools,.bar,#mode,#options,#query{display:flex;align-items:center;gap:10px}
+.tools button,.orbitTools button,#guide button{cursor:pointer;color:#efebff;border:1px solid #ffffff29;border-radius:10px;padding:10px 15px;background:#ffffff06;font:500 14px Arial}
+#jump{padding:7px 9px;font:13px monospace;color:#b4afc9}
+#ask{border-color:#b396ff77;background:#ad85ff15}
+#ask span{margin-right:5px;font-size:17px}
+.hero{min-height:clamp(615px,calc(100svh - 215px),870px);padding:55px 0}
+.hero:before{inset:0 -8%;background:radial-gradient(ellipse 42% 62% at 72% 48%,#4523846b,transparent),radial-gradient(ellipse at left bottom,#21133e55,transparent 50%)}
+.space{position:absolute;inset:0 -8% 0 32%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;max-height:none;animation:none;filter:none;background:none}
+.orbitTools{position:absolute;bottom:5%;left:51%;transform:translateX(-50%);gap:6px}
+.orbitTools button{font:12px monospace;color:#c4bada;border-radius:24px;padding:9px 13px;white-space:nowrap;background:#0c081a99}
+#pause{width:36px;padding:9px 0}
+.role{display:flex;align-items:center;gap:11px;color:#d4c4ff;font:12px monospace;letter-spacing:2.3px}
+.role:before{content:'';width:7px;height:7px;border-radius:50%;background:#8efdd1;box-shadow:0 0 14px #6cfdcf}
+h1{font:700 clamp(90px,9.6vw,155px)/.88 Arial;letter-spacing:-.078em;margin:27px 0 24px -.05em}
+h1 strong{font-weight:inherit;color:transparent;background:linear-gradient(110deg,#f3eaff,#bb93ff 55%,#867cff);background-clip:text}
+.intro p{font-size:clamp(16px,1.22vw,20px);max-width:min(38vw,418px);color:#bdbbce}
+.btn{border-radius:10px;border-color:#ffffff35}
+.primary,#query button{background:#c6acff;color:#14092c;box-shadow:none;border-color:transparent}
+.primary:hover,#query button:hover{background:white;color:#14092c}
+.social{font:14px Arial;color:#bcb7d2;gap:22px}
+.social a:after{content:' →';color:#9387ac}
+.stats div{color:#aaa6c0}
+.stats b{color:#faf9ff;font-size:clamp(23px,2.4vw,40px)}
+.tools button:hover,.orbitTools button:hover,#guide button:hover,#mode button.active{border-color:#bea5ff;background:#8964dc38}
+#guide{width:min(550px,94vw);padding:23px;border-radius:20px;color:white;background:#100e1e;border:1px solid #4b406a;max-height:88svh}
+#guide::backdrop{background:#050310bb;backdrop-filter:blur(10px)}
+.bar{justify-content:space-between}
+#mode,#options{flex-wrap:wrap;gap:7px;margin:18px 0}
+#mode button,#options button{padding:9px 11px;font-size:13px}
+#query textarea{padding:12px;background:#070611;border-radius:9px;color:white;font:16px/1.5 Arial;flex:1;min-width:0;border:1px solid #504568;resize:vertical}
+#result{white-space:pre-line;color:#ddd6ed;margin-top:18px;line-height:1.6;overflow-wrap:anywhere}
+#result a{display:block;margin:8px 0 16px;color:var(--o)}
+#note{font:12px/1.5 monospace;color:#b3a8cf}
+@media(max-width:850px){
+header{flex-wrap:nowrap;padding:16px 0}nav{display:none}
+.hero{display:flex;flex-direction:column;min-height:auto;padding:43px 0 0;align-items:start}
+.intro p{max-width:450px}.space{position:relative;inset:auto;width:116%;margin:-12px -8% 0;height:min(90vw,545px);order:2}
+.hero:before{background:radial-gradient(ellipse 65% 32% at 50% 77%,#42228188,transparent)}
+h1{font-size:clamp(72px,19vw,108px)}.orbitTools{bottom:4%}
+.stats{display:grid;grid-template-columns:1fr 1fr}
+.actions .btn{padding:13px 14px;font-size:14px}
+}
+@media(max-width:380px){.actions .btn{padding:12px 9px;font-size:13px}#guide{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}

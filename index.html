@@ -4,8 +4,17 @@
 @media(max-width:800px){nav{display:none}.hero{flex-direction:column;align-items:start;padding:48px 0 0}canvas{position:relative;order:2;width:112%;right:6%;height:88vw;max-height:430px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px 10px}.stats b{font-size:1.45rem}h1{font-size:22vw}.btn{padding:13px 18px}.intro p{font-size:1rem}article{grid-template-columns:1fr;gap:16px;justify-items:start}section{padding:60px 0}header{padding:18px 0}.actions{gap:9px}footer{font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><link rel=stylesheet href="design.css?v=7">
-<header id="top"><a class=logo href="#top">AK</a><nav><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#coding">Coding</a><a href="#systems">Systems</a><a href="#honors">Honors</a><a href="#about">About</a></nav><a class=btn href="#contact">Get in touch</a></header>
-<main><div class=hero><div aria-hidden=true class=terrain></div><canvas aria-label="Interactive 3D trefoil knot made of glowing indigo and cyan particles"></canvas><div class=intro><div class=byline><img src="aman.webp" alt=""><small>Software Developer</small></div><h1 aria-label="Aman Kumar"><span>Aman</span><br><span>Kumar</span></h1><p>I’m a fourth-year student at IIT (BHU), Varanasi. I build backend systems and real-time tools, from collaborative editors to voice assistants.</p><div class=actions><a class="btn primary" href="#work">View projects</a><a class=btn download href="Aman-Kumar.pdf">Résumé <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div><div class=social><a href="https://github.com/Aman07coder">GitHub</a><a href="https://www.linkedin.com/in/aman-kumar-022853285">LinkedIn</a><a href="#desk">Terminal</a></div></div></div>
+<link rel=stylesheet href="orbit.css">
+<header id="top"><a class=logo href="#top" aria-label="Aman Kumar home">AK<span>.</span></a>
+<nav><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#systems">Lab</a><a href="#coding">Coding</a><a href="#about">About</a></nav>
+<div class=tools><button id=jump aria-label="Quick navigation">⌘ K</button><button id=ask><span>✦</span> Ask Aman</button></div></header>
+<main><div class=hero>
+<div class=space><canvas aria-label="Ringed planet. Drag to tilt or use arrow keys" tabindex=0></canvas>
+<div class=orbitTools><button id=theme aria-label="Change planet colour">◉ &nbsp; Violet</button><button id=pause aria-label="Pause motion">Ⅱ</button></div></div>
+<div class=intro><small class=role>Software Engineer</small>
+<h1>Aman<br><strong>Kumar</strong></h1>
+<p>I build backend systems and real-time tools, from collaborative editors to voice assistants. Final year at IIT (BHU), Varanasi.</p>
+<div class=actions><a class="btn primary" href="#work">View projects &nbsp; →</a><a class=btn download href="Aman-Kumar.pdf">Résumé <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></a></div><div class=social><a href="https://github.com/Aman07coder">GitHub</a><a href="https://www.linkedin.com/in/aman-kumar-quixotic07">LinkedIn</a><a href="#desk">Terminal</a></div></div></div>
 <div class=stats><div><b>1,000<em>+</em></b>Problems solved</div><div><b>60<em>+</em></b>Global contests</div><div><b>Specialist</b>Codeforces</div><div><b>2027</b>IIT (BHU) graduation</div></div>
 <section id="work">
   <div class="work-heading"><h2>Selected projects</h2><p>Explore the engineering behind three full-stack projects. Try each interactive preview, or open the deployed application.</p></div>
@@ -137,4 +146,10 @@ Type help or choose a command below.</div>
 <small>CS fundamentals</small><p>Data structures and algorithms (DSA), OOP, database management, operating systems and computer networks</p></div></article>
 <article><h3>Technical interests</h3><p>I enjoy algorithmic problem solving, backend development and system design. I’m also curious about generative AI (GenAI) and agentic AI, especially how agents use tools to complete multi-step tasks.</p></article>
 <article><h3>Outside of code</h3><p>I play chess, solve puzzles and enjoy a round of Zip. I also make time for the gym, running, cricket and football.</p></article></section>
-<section id=contact><h2>Let’s talk</h2><p>I’m looking for a software engineering role where I can ship features people use, learn from senior engineers and grow as a backend developer.</p><div class=links><a class="btn primary" href="mailto:aman9555859498@gmail.com">Email me</a><a class=btn href="https://www.linkedin.com/in/aman-kumar-022853285">LinkedIn</a><a class=btn href="https://github.com/Aman07coder">GitHub</a></div></section></main><footer>Aman Kumar<a href="#top">Back to top</a></footer><script src="knot.js"></script><script src="motion.js"></script><script src="studio.js"></script><script src="lab.js"></script><script src="projects.js?v=1"></script></html>
+<section id=contact><h2>Let’s talk</h2><p>I’m looking for a software engineering role where I can ship features people use, learn from senior engineers and grow as a backend developer.</p><div class=links><a class="btn primary" href="mailto:aman9555859498@gmail.com">Email me</a><a class=btn href="https://www.linkedin.com/in/aman-kumar-quixotic07">LinkedIn</a><a class=btn href="https://github.com/Aman07coder">GitHub</a></div></section></main><footer>Aman Kumar<a href="#top">Back to top</a></footer><script src="orbit.js"></script><script src="motion.js"></script><script src="studio.js"></script><script src="lab.js"></script><script src="projects.js?v=1"></script><dialog id=guide aria-labelledby=heading>
+<div class=bar><h3 id=heading>Ask Aman</h3><button aria-label="Close" id=dismiss>×</button></div>
+<div id=mode><button>Ask</button><button>Match a job</button><button>Jump to</button></div>
+<form id=query><textarea rows=2 maxlength=8000 aria-label="Portfolio question"></textarea><button>Go →</button></form>
+<div id=result aria-live=polite></div><div id=options></div><div id=note></div></dialog>
+<script src="guide.js"></script></html>
+
