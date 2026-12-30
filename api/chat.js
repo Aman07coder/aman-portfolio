@@ -47,9 +47,12 @@ module.exports = async function chat(req,res){
         messages:[{role:'system',content:profile},...turns.map((content,i)=>({role:i%2?'assistant':'user',content}))]
       })
     })
-    if(!response.ok) return fail(502)
+    if(!response.ok){
+      const codes={400:400,401:401,402:402,403:403,404:424,429:429}
+      return fail(codes[response.status]||502)
+    }
     const answer=(await response.json()).choices?.[0]?.message?.content?.trim()
     if(!answer) return fail(502)
     return res.status(200).json({answer:answer.slice(0,1200)})
-  }catch{return fail(502)}
+  }catch{return fail(504)}
 }
