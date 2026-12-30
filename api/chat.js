@@ -43,7 +43,7 @@ module.exports = async function chat(req,res){
       method:'POST',signal:AbortSignal.timeout(16000),
       headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
       body:JSON.stringify({
-        model:'openai/gpt-4o-mini',max_tokens:240,temperature:.25,
+        model:'nvidia/nemotron-3.5-lightning-free',reasoning:{enabled:false},max_tokens:240,temperature:.25,
         messages:[{role:'system',content:profile},...turns.map((content,i)=>({role:i%2?'assistant':'user',content}))]
       })
     })

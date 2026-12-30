@@ -172,7 +172,7 @@
    input.value='';input.rows=i===1?5:2
    input.placeholder=['Ask about projects, skills or experience…','Paste a job description…','Find a section…'][i]
    input.setAttribute('aria-label',input.placeholder)
-   $('#note').textContent=['Chat sends your question and recent turns to Vercel AI Gateway / OpenAI. AI can make mistakes. '+(Recognition?'Speak sends your question automatically. Your browser may process audio online.':'Voice input unsupported in this browser.'),'Keyword matches from selected skills and projects. Text stays in this tab.','Ctrl / ⌘ K opens navigation. Esc closes it.'][i]
+   $('#note').textContent=['Chat sends your question and recent turns to Vercel AI Gateway (Nemotron). Providers may retain chats for training. Avoid private details. '+(Recognition?'Speak sends your question automatically. Your browser may process audio online.':'Voice input unsupported in this browser.'),'Keyword matches from selected skills and projects. Text stays in this tab.','Ctrl / ⌘ K opens navigation. Esc closes it.'][i]
    result.replaceChildren();options.replaceChildren()
    if(!i)for(const q of ['What did Aman do at Sense Square?','How does CodeXShare work?','Competitive ratings','Contact Aman']){
      const b=document.createElement('button');b.textContent=q;b.onclick=()=>{input.value=q;run()};options.append(b)

@@ -41,6 +41,6 @@ Ratings are manually maintained. Project demos use local in-memory sample data, 
 
 ## Chat and voice
 
-Deploy the repository root to Vercel with OIDC enabled or set AI_GATEWAY_API_KEY in server environment variables. Chat uses openai/gpt-4o-mini and may consume Gateway credits. The function limits input and output and throttles per warm instance. Configure account spending controls and edge rate limits for public traffic. A static server alone uses local search.
+Deploy the repository root to Vercel with OIDC enabled or set AI_GATEWAY_API_KEY in server environment variables. Chat uses nvidia/nemotron-3.5-lightning-free. Providers may retain chats for model improvement. The function limits input and output and throttles per warm instance. Configure account spending controls and edge rate limits for public traffic. A static server alone uses local search.
 
 Only Ask sends a question and up to two recent exchanges. The app keeps chat in page memory and clears it on closing or changing tabs in the dialog. Browser speech recognition can send audio to browser services. Voice input submits on recognition and requests speech synthesis for replies. Browser support, permission and installed voices vary.
