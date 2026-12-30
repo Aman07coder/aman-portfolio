@@ -23,6 +23,9 @@ Use the Contact section for email or LinkedIn, or the Résumé button at the top
 module.exports = async function chat(req,res){
   res.setHeader('Cache-Control','no-store')
   const fail = code => res.status(code).json({error:'Chat unavailable'})
+  const enabled=process.env.ENABLE_PORTFOLIO_CLOUD==='true'
+  if(req.method==='GET')return res.status(200).json({enabled})
+  if(!enabled)return fail(503)
   if(req.method!=='POST') return fail(405)
   if(req.headers['sec-fetch-site']==='cross-site') return fail(403)
   if(!req.headers['content-type']?.startsWith('application/json')) return fail(415)

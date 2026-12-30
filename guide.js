@@ -46,6 +46,72 @@
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition
  const synth=window.speechSynthesis
  let listener,request,spoken,turns=[],lastAnswer=''
+ const localButton=$('#localAI')
+ let worker,ready=false
+ function resetModel(){
+   worker?.terminate();worker=null;ready=false
+   localButton.textContent='Enable on-device AI · ~550 MB'
+ }
+ function initModel(){
+   if(worker){clearChat();resetModel();status.textContent='';return}
+   clearChat();$('#cloud').checked=false;status.textContent='Loading Qwen on this device…'
+   localButton.textContent='Cancel download'
+   function failure(){
+     resetModel()
+     status.textContent='Model unavailable. Check browser memory or network.'
+   }
+   try{
+     worker=new Worker('local-model.js',{type:'module'})
+     worker.onerror=failure
+     worker.onmessage=({data})=>{
+       if(data.error)return failure()
+       if(data.ready){
+         ready=true
+         status.textContent='Ready. Ask a question.'
+         localButton.textContent='On-device AI active · Disable'
+       }else status.textContent='Loading Qwen… '+data.progress+'%'
+     }
+     worker.postMessage({})
+   }catch{failure()}
+ }
+ if(location.protocol==='https:'){
+   fetch('/api/chat').then(r=>r.json()).then(data=>{
+     if(data.enabled===true)$('#cloud').parentElement.hidden=false
+   }).catch(()=>{})
+ }
+ $('#cloud').onchange=()=>{clearChat();resetModel()}
+ localButton.onclick=()=>{if(!request)initModel()}
+ function generate(q,signal){
+   const hits=rank(q)
+   const prior=turns.length?rank(turns.at(-2))[0]?.i:undefined
+   const follow=prior!==undefined&&(/\b(it|that|there|those|this|these|isme|usme)\b/i.test(q)||!hits.length)
+   const ids=follow?[prior]:hits.length?hits.filter(t=>t.score>=hits[0].score*.65).slice(0,2).map(t=>t.i):[5,6]
+   const facts=ids.map(i=>topics[i][3]).join(' ')
+   const messages=[{role:'system',content:'You answer questions about Aman Kumar. Use only the text provided.'},
+     {role:'user',content:(follow?'Previous question: '+turns.at(-2)+'\n':'')+'Question: '+q+'\nSummarize this text in one sentence to answer the question. Keep technology names unchanged.\n'+facts}]
+   return new Promise((resolve,reject)=>{
+     function fail(){resetModel();reject(Error())}
+     worker.onmessage=({data})=>{
+       if(!data.answer)return fail()
+       worker.onmessage=null
+       worker.onerror=resetModel
+       // Reject unsupported names, numbers and low-overlap summaries.
+       const source=words(facts)
+       const content=[...words(data.answer)].filter(t=>t.length>3)
+       const overlap=content.filter(t=>source.has(t)).length
+       const names=data.answer.match(/\b(?:[A-Z][a-z]*[A-Z][a-zA-Z0-9]*|[0-9]+|[A-Z][a-z]{3,})\b/g)||[]
+       const unknown=names.some(t=>!source.has(normalize(t))&&!/^(Aman|Kumar|The|This|That|Using|With|During|Based|While|These|They|From|Worked|Developed|Built|Created|Implemented)$/.test(t))
+       const ungrounded=content.some(t=>t.length>=9&&!source.has(t)&&!['application','applications','management','development','technologies','developer','implemented'].includes(t))
+       data.topic=ids[0]
+       if(ungrounded||unknown||overlap<3||overlap<content.length*.53||/not (provided|mention)|no specific/i.test(data.answer)){
+         resolve({answer:facts,reference:true,topic:ids[0]})
+       }else resolve(data)
+     }
+     worker.onerror=fail
+     signal.addEventListener('abort',fail,{once:true})
+     worker.postMessage({messages})
+   })
+ }
  function stopVoice(){
    const active=listener
    listener=null
@@ -108,10 +174,11 @@
  async function ask(voice=false){
    const q=input.value.trim()
    if(!q||request)return
+   if(worker&&!ready){status.textContent='Please wait for the model to load.';return}
    stopVoice()
    const controller=new AbortController()
    request=controller
-   const timeout=setTimeout(()=>controller.abort(),20000)
+   const timeout=setTimeout(()=>controller.abort(),ready?120000:20000)
    input.value=''
    options.hidden=true
    const row=document.createElement('div'),user=document.createElement('b'),answer=document.createElement('div')
@@ -121,19 +188,26 @@
    $('#query button').textContent='Stop'
    let best=rank(q)[0]
    try{
-     const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+     let data
+     if(ready)data=await generate(q,controller.signal)
+     else if(!$('#cloud').checked)throw Error('local')
+     else{
+       const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
        body:JSON.stringify({turns:[...turns.slice(-4),q]}),signal:controller.signal})
-     if(!response.ok)throw Error()
-     const data=await response.json()
+       if(!response.ok)throw Error()
+       data=await response.json()
+     }
      if(request!==controller)return
      if(typeof data.answer!=='string'||!data.answer.trim())throw Error()
+     if(data.topic!==undefined)best={i:data.topic}
      lastAnswer=data.answer
      turns=[...turns.slice(-2),q,lastAnswer]
-     answer.textContent=lastAnswer
-   }catch{
+     answer.textContent=(data.reference?'Portfolio reference\n':'')+lastAnswer
+   }catch(error){
      if(request!==controller)return
+     if(error.message!=='local')status.textContent='Generation unavailable. Showing a local result.'
      lastAnswer=best?topics[best.i][3]:'Try asking about Sense Square, CodeXShare or coding ratings.'
-     answer.textContent='AI unavailable · Local search\n'+lastAnswer
+     answer.textContent=(error.message==='local'?'Local search':'AI unavailable · Local search')+'\n'+lastAnswer
    }finally{clearTimeout(timeout)}
    if(best){
      const [id,title]=topics[best.i],a=document.createElement('a')
@@ -172,7 +246,7 @@
    input.value='';input.rows=i===1?5:2
    input.placeholder=['Ask about projects, skills or experience…','Paste a job description…','Find a section…'][i]
    input.setAttribute('aria-label',input.placeholder)
-   $('#note').textContent=['Chat sends your question and recent turns to Vercel AI Gateway (Nemotron). Providers may retain chats for training. Avoid private details. '+(Recognition?'Speak sends your question automatically. Your browser may process audio online.':'Voice input unsupported in this browser.'),'Keyword matches from selected skills and projects. Text stays in this tab.','Ctrl / ⌘ K opens navigation. Esc closes it.'][i]
+   $('#note').textContent=['Search is local. Enable on-device AI for generated answers. AI may make mistakes. '+(Recognition?'Speak sends your question automatically. Your browser may process audio online.':'Voice input unsupported in this browser.'),'Keyword matches from selected skills and projects. Text stays in this tab.','Ctrl / ⌘ K opens navigation. Esc closes it.'][i]
    result.replaceChildren();options.replaceChildren()
    if(!i)for(const q of ['What did Aman do at Sense Square?','How does CodeXShare work?','Competitive ratings','Contact Aman']){
      const b=document.createElement('button');b.textContent=q;b.onclick=()=>{input.value=q;run()};options.append(b)

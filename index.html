@@ -4,7 +4,7 @@
 @media(max-width:800px){nav{display:none}.hero{flex-direction:column;align-items:start;padding:48px 0 0}canvas{position:relative;order:2;width:112%;right:6%;height:88vw;max-height:430px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:24px 10px}.stats b{font-size:1.45rem}h1{font-size:22vw}.btn{padding:13px 18px}.intro p{font-size:1rem}article{grid-template-columns:1fr;gap:16px;justify-items:start}section{padding:60px 0}header{padding:18px 0}.actions{gap:9px}footer{font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><link rel=stylesheet href="design.css?v=7">
-<link rel=stylesheet href="orbit.css?v=2">
+<link rel=stylesheet href="orbit.css?v=4">
 <header id="top"><a class=logo href="#top" aria-label="Aman Kumar home">AK<span>.</span></a>
 <nav><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#systems">Lab</a><a href="#coding">Coding</a><a href="#about">About</a></nav>
 <div class=tools><button id=jump aria-label="Quick navigation">⌘ K</button><button id=ask><span>✦</span> Ask Aman</button></div></header>
@@ -152,8 +152,8 @@ Type help or choose a command below.</div>
 <div id=voice>
 <button id=mic>Speak</button><select id=lang aria-label="Voice language"><option value=en-IN>English</option><option value=hi-IN>हिन्दी</option></select>
 <button id=read disabled>Read aloud</button><button id=clearChat>Clear</button>
-<div role=status id=voiceStatus></div></div>
+<button id=localAI>Enable on-device AI · ~550 MB</button><label hidden><input type=checkbox id=cloud> Cloud chat via Vercel AI Gateway (Nemotron). Providers may retain conversations for training.</label><div role=status id=voiceStatus></div></div>
 <form id=query><textarea rows=2 maxlength=8000 aria-label="Portfolio question"></textarea><button>Go →</button></form>
 <div id=result aria-live=polite></div><div id=options></div><div id=note></div></dialog>
-<script src="guide.js?v=3"></script></html>
+<script src="guide.js?v=4"></script></html>
 

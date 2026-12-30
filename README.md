@@ -11,7 +11,7 @@ Personal portfolio featuring an interactive ringed planet, developer terminal, a
 ## Highlights
 
 - Draggable procedural planet with three palettes and reduced-motion support.
-- Ask Aman uses a server-side Vercel AI Gateway function with a local TF-IDF fallback. Job matching highlights known skills by keyword, without uploading descriptions.
+- Ask Aman offers optional on-device Qwen generation and instant local TF-IDF search. Job matching highlights known skills by keyword, without uploading descriptions.
 - Ctrl or Command + K opens section search.
 - Developer terminal, algorithm visualizer and load-balancing simulator.
 - Three project playgrounds covering real-time collaboration, budgeting and URL shortening.
@@ -41,6 +41,10 @@ Ratings are manually maintained. Project demos use local in-memory sample data, 
 
 ## Chat and voice
 
-Deploy the repository root to Vercel with OIDC enabled or set AI_GATEWAY_API_KEY in server environment variables. Chat uses nvidia/nemotron-3.5-lightning-free. Providers may retain chats for model improvement. The function limits input and output and throttles per warm instance. Configure account spending controls and edge rate limits for public traffic. A static server alone uses local search.
+Serve over HTTPS or localhost. Ask Aman starts in local search mode. Enable on-device AI downloads Qwen2.5-0.5B-Instruct (int8) from Hugging Face and Transformers.js from jsDelivr, around 550 MB. It runs in a worker using WebAssembly. Use a current desktop browser with sufficient memory. Browser caching depends on available storage. Disable to release the model. Generated answers can be inaccurate.
 
-Only Ask sends a question and up to two recent exchanges. The app keeps chat in page memory and clears it on closing or changing tabs in the dialog. Browser speech recognition can send audio to browser services. Voice input submits on recognition and requests speech synthesis for replies. Browser support, permission and installed voices vary.
+Speak submits recognized words and reads the answer using browser speech APIs. Select English or Hindi. Voice availability depends on browser, permissions and installed voices. Speech services may process audio online. Closing the dialog clears the conversation.
+
+Cloud chat is disabled by default. Gateway access returned 403 during deployment. After provisioning Vercel AI Gateway access via OIDC or a server-only AI_GATEWAY_API_KEY, set ENABLE_PORTFOLIO_CLOUD=true and redeploy to expose the opt-in checkbox. This sends the question and up to two recent exchanges to Nemotron via Gateway. The provider may retain chats for training. Configure account limits and edge rate limits before enabling. The built-in throttle is per warm instance.
+
+On-device generation uses retrieved portfolio facts and the previous question for follow-ups. A vocabulary overlap check flags some unsupported summaries and displays a labeled portfolio reference instead. It cannot guarantee factual accuracy. English questions work best.
